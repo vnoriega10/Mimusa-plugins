@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    font-family: 'Open Sauce Sans', 'Poppins', sans-serif;
+}
+
+.mwc-root {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: #f1f1f1;
+    padding: 40px 20px;
+}
+
+.mwc-panel {
+    width: 100%;
+    max-width: 900px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.mwc-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #000000;
+    margin: 0 0 10px 0;
+}
+
+.mwc-sub {
+    font-size: 14px;
+    color: #333;
+    margin: 0 0 25px 0;
+}
+
+.mwc-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.mwc-config {
+    flex: 1;
+    min-width: 220px;
+}
+
+.mwc-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #000000;
+}
+
+.mwc-select-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mwc-select {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 2px solid #000000;
+    background: #ffffff;
+    color: #000000;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.mwc-select:focus {
+    border-color: #f6e97a;
+}
+
+.mwc-hint {
+    font-size: 12px;
+    color: #555;
+}
+
+.mwc-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mwc-btn {
+    padding: 12px 20px;
+    border: 2px solid #000000;
+    background: #ffffff;
+    color: #000000;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.mwc-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+.mwc-primary {
+    background: #f6e97a;
+    border: 0px;
+}
+
+.mwc-primary:hover {
+    background: #f1f1f1;
+    color: #000;
+}
+
+#mwc-list {
+    margin-top: 30px;
+    display: grid;
+    gap: 12px;
+}
+
+.mwc-item {
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: #f1f1f1;
+    border: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mwc-item span {
+    color: #000000;
+    font-size: 14px;
+}
+
+.mwc-item small {
+    color: #444;
+    font-size: 12px;
+}
+
+.mwc-log {
+    margin-top: 30px;
+    padding: 15px;
+    font-size: 13px;
+    color: #000000;
+    background: #fffbea;
+    border-left: 4px solid #f6e97a;
+    border-radius: 8px;
+    white-space: pre-line;
+}

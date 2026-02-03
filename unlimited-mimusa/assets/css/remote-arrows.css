@@ -1,0 +1,48 @@
+.unmim-remote-arrows { 
+    display:flex; 
+    align-items:center; 
+    gap:12px; 
+    justify-content:center; 
+}
+
+.unmim-remote-arrow { 
+    cursor:pointer; 
+    border-radius:50%; 
+    border:1px solid rgba(0,0,0,.08); 
+    background:#fff; 
+    width:36px; 
+    height:36px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+}
+
+.unmim-remote-arrow:focus { 
+    outline:3px solid rgba(0,120,200,.15); 
+}
+
+.unmim-remote-arrow--prev { 
+    transform: rotate(0); 
+}
+
+.unmim-remote-arrow--next { 
+    transform: rotate(0); 
+}
+
+.unmim-remote-icon { 
+    display:inline-flex; 
+    align-items:center; 
+    justify-content:center; 
+    width:20px; 
+    height:20px; 
+    
+}
+
+.unmim-remote-icon svg { 
+    width:100%; 
+    height:100%; 
+    display:block; 
+}
+.unmim-remote-icon path { 
+    transition: fill .15s ease; 
+} /* para animación de color */

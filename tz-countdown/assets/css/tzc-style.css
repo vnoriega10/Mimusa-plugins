@@ -1,0 +1,176 @@
+/* ---------- Defaults for variables ---------- */
+.tzc-inner
+ {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    
+}
+
+/* Timer wrapper (center) */
+.tzc-timer-wrapper {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-direction: column;
+  
+}
+
+/* ---------- Defaults for variables ---------- */
+.tzc-root {
+  --tzc-card-color: #ffffff;
+  --tzc-sep-color: #9aa4b2;
+  --tzc-card-gap: 12px;
+  --tzc-card-num-size: 1.6rem;
+  --tzc-card-label-size: 0.75rem;
+
+  /* Title */
+  --tzc-title-color: #ffffff;
+  --tzc-title-size: 2rem;
+
+  /* CTA defaults */
+  --tzc-cta-bg: #ffd400;
+  --tzc-cta-color: #111111;
+  --tzc-cta-radius: 999px;
+  --tzc-cta-padding: 14px 30px;
+  --tzc-cta-font-size: 1rem;
+
+  /* Root */
+  --tzc-root-bg: #000000;
+  --tzc-root-padding: 18px 28px;
+}
+
+/* Outer full-width container with dark background */
+/* Forzamos que no herede borders y que ocupe ancho completo del contenedor del theme */
+.tzc-root-container {
+  width: 100%;
+  max-width: 100%;
+  background: var(--tzc-root-bg);
+  padding: var(--tzc-root-padding);
+  box-sizing: border-box;
+  border: none !important; /* evita el borde blanco heredado */
+}
+
+/* Hidden fallback class (JS también oculta inline) */
+.tzc-hidden { display: none !important; }
+
+/* The inner area that uses flex layout */
+/* Forzamos display:flex y space-between con más especificidad para evitar overrides del theme */
+.tzc-root .tzc-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important; /* left, middle, right */
+  gap: 32px;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Headline (left) */
+.tzc-headline {
+  flex: 0 0 auto;
+  min-width: 220px;
+}
+.tzc-title {
+  color: var(--tzc-title-color);
+  font-weight: 700;
+  font-size: var(--tzc-title-size);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* message */
+.tzc-message {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.95rem;
+  margin-right: 12px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* Use the cards style (card css uses vars defined earlier) */
+.tzc-root[data-style="cards"] .tzc-timer {
+  display: flex;
+  align-items: center;
+  gap: var(--tzc-card-gap);
+  flex-wrap: nowrap;
+}
+
+/* card */
+.tzc-root[data-style="cards"] .tzc-card {
+  color: var(--tzc-card-color);
+  text-align: center;
+  min-width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* size of numbers and labels */
+.tzc-root[data-style="cards"] .tzc-num {
+  font-size: var(--tzc-card-num-size);
+  font-weight: 700;
+  line-height: 1;
+}
+.tzc-root[data-style="cards"] .tzc-label {
+  font-size: var(--tzc-card-label-size);
+  opacity: 0.95;
+  margin-top: 6px;
+}
+
+/* separator : */
+.tzc-root[data-style="cards"] .tzc-sep {
+  font-size: 1.1rem;
+  color: var(--tzc-sep-color);
+  align-self: center;
+  margin: 0 8px;
+  flex: 0 0 auto;
+}
+
+/* CTA (right) */
+.tzc-cta-wrapper {
+  flex: 0 0 auto;
+}
+.tzc-cta {
+  display: inline-block;
+  background: var(--tzc-cta-bg);
+  color: var(--tzc-cta-color);
+  padding: var(--tzc-cta-padding);
+  border-radius: var(--tzc-cta-radius);
+  font-weight: 700;
+  font-size: var(--tzc-cta-font-size);
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  white-space: nowrap;
+  transform: translateZ(0);
+}
+
+/* small screens: stack (más conservador - solo hasta 720px) */
+@media (max-width: 720px) {
+  .tzc-root .tzc-inner { flex-direction: column; align-items: stretch; gap: 14px; }
+  .tzc-headline { order: 1; text-align: left; }
+  .tzc-timer-wrapper { order: 2; justify-content: flex-start; }
+  .tzc-cta-wrapper { order: 3; display:flex; justify-content:flex-start; }
+  .tzc-title { font-size: calc(var(--tzc-title-size) - 0.4rem); }
+  .tzc-root-container { padding: 12px; }
+  .tzc-message { margin-right: 6px; }
+}
+
+/* very small mobile: shrink numbers */
+@media (max-width: 420px) {
+  .tzc-root[data-style="cards"] .tzc-num { font-size: calc(var(--tzc-card-num-size) - 0.3rem); }
+  .tzc-root[data-style="cards"] .tzc-label { font-size: calc(var(--tzc-card-label-size) - 0.1rem); }
+  .tzc-cta { padding: 10px 14px; font-size: calc(var(--tzc-cta-font-size) - 0.05rem); }
+}
+
+/* small helper: avoid that any parent border shows through (fallback) */
+.tzc-root-container * { box-sizing: border-box; }

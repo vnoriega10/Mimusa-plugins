@@ -1,0 +1,87 @@
+.unmim-cat-scroller {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 0 16px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    align-items: stretch;
+}
+/* Aseguramos que el cálculo de ancho incluya padding/border */
+.unmim-cat-scroller,
+.unmim-cat-scroller * {
+  box-sizing: border-box;
+}
+
+/* Estilos base para los items */
+.unmim-cat-scroller .unmim-cat-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 16px;          /* reduce el padding si hace falta */
+    font-weight: 700;
+    white-space: nowrap;        /* evita que el texto haga wrap */
+    overflow: hidden;           /* oculta el contenido que no cabe */
+    text-overflow: ellipsis;    /* muestra "..." si no cabe */
+    scroll-snap-align: start;
+    text-decoration: none;
+    border: 1px solid #005A54;
+    border-radius: 4px;
+    background: transparent;
+    color: #000;
+    transition: border-width .2s ease, color .2s ease, background-color .2s ease;
+    min-width: 0;               /* importante en flex containers para que el item pueda reducirse */
+    max-width: none;            /* por defecto, lo controlamos con flex-basis inline */
+}
+
+.unmim-cat-scroller .unmim-cat-item {
+  white-space: normal;
+  display: flex;
+  -webkit-line-clamp: 2;        /* número de líneas deseadas */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: auto;
+}
+
+.unmim-cat-scroller a{
+    text-align: center;
+}
+
+
+/* Forzar que el texto se acorte y no empuje el contenedor */
+.unmim-cat-scroller .unmim-cat-item > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Opcional: escala de fuente responsiva para reducir overflow extremo */
+.unmim-cat-scroller .unmim-cat-item {
+  font-size: clamp(12px, 1.6vw, 14px); /* ajustar valores según preferencia */
+}
+
+/* Hover mantiene accesibilidad (nose elimina ellipsis) */
+.unmim-cat-scroller .unmim-cat-item:hover {
+  border-width: 2px;
+}
+
+/* Mantener el gap desde JS/PHP (no tocar) */
+
+/* Scrollbar */
+.unmim-cat-scroller::-webkit-scrollbar { height: 4px; }
+.unmim-cat-scroller::-webkit-scrollbar-track { background: #fff; border-radius: 8px; }
+.unmim-cat-scroller::-webkit-scrollbar-thumb { background: var(--unmim-scrollbar, #005f56); border-radius: 0; }
+.unmim-cat-scroller { scrollbar-color: var(--unmim-scrollbar, #005f56) #fff; }
+
+
+/* Responsive hints (the visible count is approximate) */
+@media (max-width: 1024px) {
+    .unmim-cat-scroller { gap: 6px; }
+}
+@media (max-width: 640px) {
+    .unmim-cat-scroller { gap: 6px; }
+}
+
+
+

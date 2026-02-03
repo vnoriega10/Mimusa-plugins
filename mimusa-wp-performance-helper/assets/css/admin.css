@@ -1,0 +1,133 @@
+:root{
+  --m-black:#000;
+  --m-white:#fff;
+  --m-gray:#f1f1f1;
+  --m-accent:#f6e97a;
+  --m-gap:16px;
+  --m-radius:12px;
+  --m-shadow:0 6px 18px rgba(0,0,0,0.08);
+  --m-font:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+.mimusa-root{
+  font-family:var(--m-font);
+  padding:24px;
+  background:linear-gradient(180deg,var(--m-white),#fbfbfb);
+}
+.mimusa-header{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+.mimusa-header h1{
+  font-size:18px;
+  margin:0;
+  color:var(--m-black);
+}
+.mimusa-button{
+  background:var(--m-black);
+  color:var(--m-white);
+  border-radius:10px;
+  padding:10px 14px;
+  border:none;
+  cursor:pointer;
+  box-shadow:var(--m-shadow);
+  font-weight:600;
+}
+.mimusa-results{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+@media(max-width:900px){
+  .mimusa-results{
+    grid-template-columns:1fr;
+  }
+}
+.mimusa-panel{
+  background:var(--m-white);
+  border-radius:var(--m-radius);
+  padding:14px;
+  box-shadow:var(--m-shadow);
+  border:1px solid var(--m-gray);
+}
+.mimusa-panel h2{
+  margin:0 0 8px 0;
+  font-size:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.mimusa-body{
+  font-size:13px;
+  color:#333;
+  max-height:420px;
+  overflow:auto;
+  padding-top:6px;
+}
+.mimusa-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px;
+  border-radius:8px;
+  background:linear-gradient(180deg,transparent,rgba(246,233,122,0.04));
+  margin-bottom:8px;
+  border-left:4px solid transparent;
+}
+.mimusa-item.large{
+  border-left-color:var(--m-accent);
+}
+.mimusa-meta{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.mimusa-meta img{
+  width:48px;
+  height:48px;
+  object-fit:cover;
+  border-radius:6px;
+  border:1px solid #eee;
+}
+.mimusa-name{
+  font-weight:600;
+  font-size:13px;
+}
+.mimusa-size{
+  font-size:12px;
+  color:#666;
+}
+.mimusa-small{
+  font-size:12px;
+  color:#444;
+}
+.mimusa-tag{
+  background:var(--m-accent);
+  color:var(--m-black);
+  padding:6px 10px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:12px;
+}
+.mimusa-suggestion{
+  background:#fffbea;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:8px;
+  border:1px dashed rgba(0,0,0,0.06);
+  font-size:13px;
+}
+.mimusa-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+.mimusa-table th, .mimusa-table td{
+  text-align:left;
+  padding:6px 8px;
+  border-bottom:1px dashed #eee;
+}
